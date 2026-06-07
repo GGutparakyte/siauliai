@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Šiauliai – Saulės Miestas</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- KINTAMIEJI (Spalvų paletė) --- */
+        :root {
+            --primary-color: #FDB813; /* Saulėta geltona/auksinė */
+            --primary-dark: #e09f0b;
+            --text-dark: #2c3e50;
+            --text-light: #6c7a89;
+            --bg-white: #ffffff;
+            --bg-light-gray: #f8f9fa;
+            --transition: all 0.3s ease-in-out;
+            --header-height: 80px;
+        }
+
+        /* --- BAZINIAI STILIAI --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height); /* Kad inkarinės nuorodos nepalįstų po meniu */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- HEADER IR NAVIGACIJA --- */
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-links li a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobilus Meniu (Be JavaScript) */
+        .menu-btn, .menu-icon {
+            display: none;
+        }
+
+        /* --- HERO SEKCIJA --- */
+        #hero {
+            height: calc(100vh - var(--header-height));
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1506501139174-099022df5260?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: var(--bg-white);
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #1a1a1a;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(253, 184, 19, 0.4);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-cta:hover {
+            background-color: transparent;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(253, 184, 19, 0.6);
+        }
+
+        /* --- APIE MIESTĄ (ABOUT) --- */
+        #apie {
+            padding: 100px 0;
+            background-color: var(--bg-white);
+        }
+
+        .about-grid {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-text h2::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .highlight-year {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* --- LANKYTINOS VIETOS (ATTRACTIONS) --- */
+        #lankytinos-vietos {
+            padding: 100px 0;
+            background-color: var(--bg-light-gray);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: var(--bg-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            transition: color 0.3s ease;
+        }
+
+        .card:hover .card-content h3 {
+            color: var(--primary-dark);
+        }
+
+        .card-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* --- FOOTER (PORAŠTĖ) --- */
+        #kontaktai {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .footer-logo span {
+            color: var(--primary-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: var(--primary-color);
+            transition: var(--transition);
+            font-weight: bold;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            color: #1a1a1a;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* --- ANIMACIJOS --- */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- RESPONSYVUMAS (MEDIA QUERIES) --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            /* Mobilaus meniu logika */
+            .menu-icon {
+                display: block;
+                font-size: 2rem;
+                cursor: pointer;
+                user-select: none;
+                color: var(--text-dark);
+            }
+
+            .nav-links {
+                position: absolute;
+                top: var(--header-height);
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-white);
+                flex-direction: column;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease-out;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links li a {
+                display: block;
+                padding: 20px;
+                border-top: 1px solid #eee;
+            }
+
+            /* Kai paspaudžiamas checkbox */
+            .menu-btn:checked ~ .nav-links {
+                max-height: 400px;
+            }
+            
+            /* Pakeičiame ikonos spalvą kai atidaryta */
+            .menu-btn:checked ~ .menu-icon {
+                color: var(--primary-color);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header ir Meniu -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Šiauliai<span>.</span></a>
+                
+                <!-- Mobiliojo meniu elementai be JS -->
+                <input class="menu-btn" type="checkbox" id="menu-btn" />
+                <label class="menu-icon" for="menu-btn">
+                    <span class="navicon">☰</span>
+                </label>
+                
+                <ul class="nav-links">
+                    <li><a href="#apie">Apie miestą</a></li>
+                    <li><a href="#lankytinos-vietos">Lankytinos vietos</a></li>
+                    <li><a href="#apie">Istorija</a></li>
+                    <li><a href="#kontaktai">Kontaktai</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Pagrindinė (Hero) Sekcija -->
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Šiauliai – <span>Saulės</span> Miestas</h1>
+                <p>Atraskite ketvirtą pagal dydį Lietuvos miestą, kuriame persipina gili praeities istorija, modernus menas ir nuoširdus žmonių svetingumas.</p>
+                <a href="#lankytinos-vietos" class="btn-cta">Atraskite Šiaulius</a>
+            </div>
+        </section>
+
+        <!-- Apie Miestą / Istorija -->
+        <section id="apie">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>Apie Šiaulius</h2>
+                        <br>
+                        <p>Šiauliai – ketvirtas pagal dydį Lietuvos miestas, laikomas Šiaurės Lietuvos kultūros, švietimo ir pramonės centru. Miestas skaičiuoja savo istoriją nuo <span class="highlight-year">1236 metų</span>, kai netoliese įvyko istoriškai reikšmingas Saulės mūšis.</p>
+                        <p>Šiandien Šiauliai žinomi kaip atviras, dinamiškas ir žalias miestas, siūlantis unikalius kultūros paveldo objektus, inovatyvias erdves bei ypatingą „Saulės miesto“ aurą. Tai vieta, kurioje praeities pėdsakai harmoningai susilieja su šiuolaikiniu miesto ritmu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lankytinos Vietos -->
+        <section id="lankytinos-vietos">
+            <div class="container">
+                <h2 class="section-title">Lankytinos vietos</h2>
+                <p class="section-subtitle">Susipažinkite su populiariausiais ir unikaliausiais miesto objektais, kuriuos būtina pamatyti.</p>
+
+                <div class="cards-grid">
+                    <!-- Kortelė 1 -->
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="images/gelezine-lape.jpg" alt="Geležinė lapė prie Talkšos ežero, Šiauliai">
+                        </div>
+                        <div class="card-content">
+                            <h3>Geležinė lapė</h3>
+                            <p>Į Lietuvos rekordų knygą patekusi didžiausia gyvūno skulptūra šalyje. Prie Talkšos ežero stovinti lapė tapo neatsiejamu šiuolaikinių Šiaulių simboliu.</p>
+                        </div>
+                    </div>
+
+                    <!-- Kortelė 2 -->
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="images/saules-laikrodis.jpg" alt="Saulės laikrodžio aikštė su „Šauliu“, Šiauliai">
+                        </div>
+                        <div class="card-content">
+                            <h3>Saulės laikrodžio aikštė</h3>
+                            <p>Aikštės centre dunksanti „Šaulio“ skulptūra, vietinių meiliai vadinama „Auksiniu berniuku“. Tai aukščiausias saulės laikrodis Lietuvoje, įprasminantis miesto vardą.</p>
+                        </div>
+                    </div>
+
+                    <!-- Kortelė 3 -->
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="images/kryziu-kalnas.jpg" alt="Kryžių kalnas netoli Šiaulių">
+                        </div>
+                        <div class="card-content">
+                            <h3>Kryžių kalnas</h3>
+                            <p>Visame pasaulyje unikali piligrimystės vieta, esanti visai netoli Šiaulių. Tūkstančiai kryžių liudija nepalaužiamą žmonių tikėjimą, viltį ir tautos stiprybę.</p>
+                        </div>
+                    </div>
+
+                    <!-- Kortelė 4 -->
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="images/frenkelio-vila.jpg" alt="Chaimo Frenkelio vila, Šiauliai">
+                        </div>
+                        <div class="card-content">
+                            <h3>Chaimo Frenkelio vila</h3>
+                            <p>Vienas iš nedaugelio Lietuvoje išlikusių XX a. pr. moderno (secesijos, jugendo) architektūros statinių. Tai autentiška erdvė, atspindinti to meto prabangą ir istoriją.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Poraštė (Footer) / Kontaktai -->
+    <footer id="kontaktai">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Šiauliai<span>.</span></div>
+                <p>Sekite mus socialiniuose tinkluose ir sužinokite naujienas pirmieji!</p>
+                
+                <div class="social-icons">
+                    <!-- Naudojame tekstinius simbolius vietoje ikonų bibliotekos, išlaikant minimalizmą -->
+                    <a href="#" aria-label="Facebook">Fb</a>
+                    <a href="#" aria-label="Instagram">Ig</a>
+                    <a href="#" aria-label="Twitter">X</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2026 Šiauliai – Saulės Miestas. Visos teisės saugomos.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
